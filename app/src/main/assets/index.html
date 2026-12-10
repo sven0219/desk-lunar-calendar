@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com; img-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'">
+  <title>桌面日历</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/lunar.js"></script>
+  <script defer src="calendar.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main id="calendar-view" class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark"></span>桌面日历 <span class="brand-en">DESK CALENDAR</span></div>
+      <time id="clock" class="clock" aria-label="当前时间">--:--:--</time>
+      <div class="weather-area">
+        <div id="weather" class="weather" aria-live="polite">天气加载中</div>
+        <button id="city-open" class="icon-button" type="button" aria-label="设置城市" title="设置城市" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        </button>
+        <button id="simple-open" class="icon-button" type="button" aria-label="精简视图" title="精简视图">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/></svg>
+        </button>
+      </div>
+    </header>
+    <div id="error" class="error" role="alert" hidden></div>
+    <div class="content">
+      <section class="calendar-panel" aria-label="当月月历">
+        <div class="month-heading">
+          <div><span id="month-title" class="month-title"></span><span id="year-title" class="year-title"></span></div>
+          <nav class="month-nav" aria-label="月份导航">
+            <button id="prev-month" type="button" aria-label="上个月">‹</button>
+            <button id="go-today" type="button">今天</button>
+            <button id="next-month" type="button" aria-label="下个月">›</button>
+          </nav>
+        </div>
+        <div id="weekdays" class="weekdays"></div>
+        <div id="calendar" class="calendar"></div>
+        <div id="holiday-warning" class="holiday-warning" hidden></div>
+      </section>
+      <aside class="today-panel">
+        <div class="today-topline"><span id="details-heading">今日</span><span id="today-weekday"></span></div>
+        <div id="today-day" class="today-day"></div>
+        <div id="today-date" class="today-date"></div>
+        <div id="today-lunar" class="today-lunar"></div>
+        <div id="today-festivals" class="festival-tags"></div>
+        <div id="quote-box" class="quote-box">
+          <div class="quote-label">每日一句 <span>DAILY WORDS</span></div>
+          <div id="quote-text" class="quote-text"></div>
+          <div id="quote-source" class="quote-source"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <section id="simple-view" class="simple-view" aria-label="精简时钟" hidden>
+    <header class="simple-header">
+      <div><span id="simple-weekday"></span><span id="simple-date"></span></div>
+      <button id="simple-close" class="icon-button" type="button" aria-label="月历视图" title="月历视图">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2M15 17h2"/></svg>
+      </button>
+    </header>
+    <div class="simple-clock" aria-label="当前时间">
+      <div id="simple-hours" class="flip-group"></div>
+      <div id="simple-minutes" class="flip-group"></div>
+      <div id="simple-seconds" class="flip-group flip-seconds"></div>
+    </div>
+  </section>
+  <div id="city-modal" class="modal" hidden>
+    <section class="city-dialog" role="dialog" aria-modal="true" aria-labelledby="city-title">
+      <div class="dialog-heading">
+        <div><h2 id="city-title">设置天气城市</h2><p>搜索城市并从结果中选择</p></div>
+        <button id="city-close" class="close-button" type="button" aria-label="关闭">×</button>
+      </div>
+      <form id="city-form" class="city-form">
+        <label class="sr-only" for="city-input">城市名称</label>
+        <input id="city-input" type="search" placeholder="输入城市名称，如 上海" maxlength="80" autocomplete="off">
+        <button type="submit">搜索</button>
+      </form>
+      <p id="city-status" class="city-status" aria-live="polite"></p>
+      <div id="city-results" class="city-results"></div>
+    </section>
+  </div>
+</body>
+</html>
