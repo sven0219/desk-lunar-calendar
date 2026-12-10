@@ -1,0 +1,9 @@
+{
+  "cityName": "上海",
+  "latitude": 31.23,
+  "longitude": 121.47,
+  "weekStartsOnMonday": true,
+  "showAdjacentDays": true,
+  "showDailyQuote": true,
+  "weatherRefreshMinutes": 45
+}
